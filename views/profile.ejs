@@ -1,0 +1,26 @@
+<%- include("partials/header.ejs")%>
+<div class="container">
+  <h1><%=user.name%></h1>
+  <p><strong>Age:</strong> <%= user.age %></p>
+  <p><strong>City:</strong> <%= user.city %></p>
+  <p><strong>Bio:</strong> <%= user.bio %></p>
+  <h3>Skills :</h3>
+  <ul>
+    <%user.skills.forEach((skill)=>{ %>
+    <li><%= skill%></li>
+    <% })%>
+  </ul>
+
+  <a href="/" class="back-link">← Back to Home</a>
+  <div class="profile-actions">
+    <a href="/edit/<%= user.id %>" class="edit">✏️ Edit Profile</a>
+    <a
+      href="/delete/<%= user.id %>"
+      class="delete"
+      onclick="return confirm('Are you sure?')"
+      >🗑️ Delete Profile</a
+    >
+  </div>
+</div>
+
+<%- include("partials/footer.ejs")%>

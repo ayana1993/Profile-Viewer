@@ -1,0 +1,15 @@
+<%- include("partials/header.ejs") %>
+
+<h2>All Profiles</h2>
+
+<ul>
+  <% if (users.length === 0) { %>
+  <li>No profiles yet. <a href="/add">Add one!</a></li>
+  <% } else { %> <% users.forEach(user => { %>
+  <li>
+    <a href="/profile/<%= user.id %>"><%= user.name %></a>
+  </li>
+  <% }) %> <% } %>
+</ul>
+
+<%- include("partials/footer.ejs") %>

@@ -1,0 +1,28 @@
+<%- include("partials/header.ejs") %>
+<h2>Edit Profile</h2>
+
+<form action="/edit/<%= user.id %>" method="POST">
+  <label>Name:</label>
+  <input type="text" name="name" value="<%= user.name %>" required />
+
+  <label>Age:</label>
+  <input type="number" name="age" value="<%= user.age %>" required />
+
+  <label>City:</label>
+  <input type="text" name="city" value="<%= user.city %>" required />
+
+  <label>Skills (comma separated):</label>
+  <input
+    type="text"
+    name="skills"
+    value="<%= user.skills.join(', ') %>"
+    required
+  />
+
+  <label>Bio:</label>
+  <textarea name="bio" rows="4" required><%= user.bio %></textarea>
+
+  <button type="submit">Save Changes</button>
+</form>
+
+<%- include("partials/footer.ejs") %>
